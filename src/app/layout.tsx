@@ -1,38 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Abhinav Tripathi | AI & Systems Software Engineer",
+  title: "Abhinav Tripathi — Software & AI Engineer",
   description:
-    "Portfolio of Abhinav Tripathi — AI & Systems Software Engineer and MCA scholar building multi-agent AI orchestrators, voice-first platforms, distributed backends, and edge intelligence in Python, TypeScript, Java, and Rust.",
+    "Portfolio of Abhinav Tripathi. I build thoughtful AI apps, voice tools, and dependable web software in Python, TypeScript, and Java.",
   keywords: [
     "Abhinav Tripathi",
-    "AI Systems Engineer",
-    "Python Developer",
-    "TypeScript Developer",
-    "FastAPI",
+    "Software Engineer",
+    "AI Engineer",
+    "Python",
+    "TypeScript",
     "Next.js",
-    "LangGraph",
-    "Multi-Agent AI",
     "BriefReady",
     "Pramaan",
-    "SAATHI",
     "Wellness",
+    "SAATHI",
     "MedTrace",
-    "FrontierAtlas",
-    "MediSense Edge",
-    "Solana Anchor",
   ],
   authors: [{ name: "Abhinav Tripathi" }],
   creator: "Abhinav Tripathi",
@@ -40,16 +43,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://portfolio-1tvp.vercel.app",
-    title: "Abhinav Tripathi | AI & Systems Software Engineer",
+    title: "Abhinav Tripathi — Software & AI Engineer",
     description:
-      "Multi-agent AI, voice-first platforms, distributed backends, and edge AI. Rank 78/1,400 at Catalyst AI & National Shortlist at SBI Hackathon @ GFF 2026.",
-    siteName: "Abhinav Tripathi Portfolio",
+      "Turning messy real-world workflows into fast, reliable web & AI apps.",
+    siteName: "Abhinav Tripathi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhinav Tripathi | AI & Systems Software Engineer",
+    title: "Abhinav Tripathi — Software & AI Engineer",
     description:
-      "Engineering resilient backends, multi-agent AI pipelines, and full-stack TypeScript products.",
+      "Turning messy real-world workflows into fast, reliable web & AI apps.",
   },
 };
 
@@ -62,7 +65,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <head>
         <script
@@ -71,8 +74,10 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('portfolio-theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (saved === 'dark' || (!saved && prefersDark)) {
+                  if (saved === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
+                  } else if (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
                     document.documentElement.classList.add('dark');
                     document.documentElement.style.colorScheme = 'dark';
                   } else {
@@ -85,7 +90,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#f8fafc] text-[#090d16] dark:bg-[#060913] dark:text-[#eef2ff] selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-cyan-300">
+      <body className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#18181B] dark:bg-[#111110] dark:text-[#F5F4F0] selection:bg-[#EA580C]/15 selection:text-[#C2410C] dark:selection:text-[#FB923C]">
         {children}
       </body>
     </html>

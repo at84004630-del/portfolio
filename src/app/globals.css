@@ -4,21 +4,17 @@
 
 @layer base {
   :root {
-    --background: #f8fafc;
-    --foreground: #090d16;
-    --card: #ffffff;
-    --card-foreground: #090d16;
-    --border: #e2e8f0;
-    --primary: #4f46e5;
+    --background: #FAF9F6;
+    --foreground: #18181B;
+    --surface: #FFFFFF;
+    --border: #E7E5E4;
   }
 
   .dark {
-    --background: #060913;
-    --foreground: #eef2ff;
-    --card: #0b1120;
-    --card-foreground: #f8fafc;
-    --border: #1e293b;
-    --primary: #6366f1;
+    --background: #111110;
+    --foreground: #F5F4F0;
+    --surface: #1A1918;
+    --border: #2A2926;
   }
 }
 
@@ -29,66 +25,47 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
 }
 
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
 code, pre, .font-mono {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Subtle architectural grid background */
-.bg-blueprint-grid {
-  background-size: 36px 36px;
-  background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+/* Soft Lovable-inspired studio warm wash */
+.lovable-aura {
+  background:
+    radial-gradient(60% 55% at 20% 10%, rgba(251, 146, 60, 0.14), transparent 70%),
+    radial-gradient(50% 50% at 80% 15%, rgba(99, 102, 241, 0.12), transparent 70%),
+    radial-gradient(45% 45% at 50% 60%, rgba(244, 114, 182, 0.08), transparent 70%);
 }
 
-.dark .bg-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+.dark .lovable-aura {
+  background:
+    radial-gradient(60% 55% at 20% 10%, rgba(251, 146, 60, 0.11), transparent 70%),
+    radial-gradient(50% 50% at 80% 15%, rgba(99, 102, 241, 0.12), transparent 70%),
+    radial-gradient(45% 45% at 50% 60%, rgba(244, 114, 182, 0.07), transparent 70%);
 }
 
-/* Interactive cursor spotlight container */
-.spotlight-card {
-  position: relative;
-  --mx: 50%;
-  --my: 50%;
+/* Subtle tactile card elevation */
+.studio-card {
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 10px 28px -12px rgba(24, 24, 27, 0.07);
 }
 
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx) var(--my),
-    rgba(99, 102, 241, 0.1),
-    transparent 65%
-  );
-  z-index: 0;
+.dark .studio-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 14px 32px -12px rgba(0, 0, 0, 0.45);
 }
 
-.dark .spotlight-card::before {
-  background: radial-gradient(
-    440px circle at var(--mx) var(--my),
-    rgba(56, 189, 248, 0.12),
-    rgba(99, 102, 241, 0.06) 40%,
-    transparent 70%
-  );
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -99,10 +76,10 @@ code, pre, .font-mono {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(120, 113, 108, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.55);
+  background: rgba(234, 88, 12, 0.5);
 }

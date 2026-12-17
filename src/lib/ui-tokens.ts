@@ -1,112 +1,48 @@
-import type React from "react";
-import type { AccentColor, PipelineStage } from "@/data/portfolio-data";
+import type { CardTone } from "@/data/portfolio-data";
 
-export function handleSpotlightMove(e: React.PointerEvent<HTMLElement>) {
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-}
-
-export const ACCENT_TOKENS: Record<
-  AccentColor,
+export const TONE_STYLES: Record<
+  CardTone,
   {
-    badgeBg: string;
-    badgeText: string;
-    badgeBorder: string;
-    glowFrom: string;
-    glowTo: string;
-    nodeBorder: string;
+    canvas: string;
+    pill: string;
+    accentText: string;
     dot: string;
-    statText: string;
-    activeRing: string;
   }
 > = {
-  indigo: {
-    badgeBg: "bg-indigo-500/10 dark:bg-indigo-500/15",
-    badgeText: "text-indigo-700 dark:text-indigo-300",
-    badgeBorder: "border-indigo-500/25",
-    glowFrom: "from-indigo-500/15",
-    glowTo: "to-cyan-500/10",
-    nodeBorder: "border-indigo-500/30 dark:border-indigo-400/30",
-    dot: "bg-indigo-500",
-    statText: "text-indigo-600 dark:text-indigo-400",
-    activeRing: "hover:border-indigo-500/45",
-  },
-  emerald: {
-    badgeBg: "bg-emerald-500/10 dark:bg-emerald-500/15",
-    badgeText: "text-emerald-700 dark:text-emerald-300",
-    badgeBorder: "border-emerald-500/25",
-    glowFrom: "from-emerald-500/15",
-    glowTo: "to-teal-500/10",
-    nodeBorder: "border-emerald-500/30 dark:border-emerald-400/30",
-    dot: "bg-emerald-500",
-    statText: "text-emerald-600 dark:text-emerald-400",
-    activeRing: "hover:border-emerald-500/45",
-  },
-  cyan: {
-    badgeBg: "bg-cyan-500/10 dark:bg-cyan-500/15",
-    badgeText: "text-cyan-700 dark:text-cyan-300",
-    badgeBorder: "border-cyan-500/25",
-    glowFrom: "from-cyan-500/15",
-    glowTo: "to-blue-500/10",
-    nodeBorder: "border-cyan-500/30 dark:border-cyan-400/30",
-    dot: "bg-cyan-500",
-    statText: "text-cyan-600 dark:text-cyan-400",
-    activeRing: "hover:border-cyan-500/45",
+  coral: {
+    canvas: "bg-gradient-to-br from-[#FFF4EF] via-[#FFF9F6] to-[#FDECE4] dark:from-[#241915] dark:via-[#1C1614] dark:to-[#281A15]",
+    pill: "bg-[#EA580C]/10 text-[#C2410C] dark:text-[#FDBA74] border-[#EA580C]/20",
+    accentText: "text-[#C2410C] dark:text-[#FB923C]",
+    dot: "bg-[#EA580C]",
   },
   amber: {
-    badgeBg: "bg-amber-500/10 dark:bg-amber-500/15",
-    badgeText: "text-amber-700 dark:text-amber-300",
-    badgeBorder: "border-amber-500/25",
-    glowFrom: "from-amber-500/15",
-    glowTo: "to-orange-500/10",
-    nodeBorder: "border-amber-500/30 dark:border-amber-400/30",
-    dot: "bg-amber-500",
-    statText: "text-amber-600 dark:text-amber-400",
-    activeRing: "hover:border-amber-500/45",
+    canvas: "bg-gradient-to-br from-[#FFF9EB] via-[#FFFDF7] to-[#FEF3C7]/70 dark:from-[#241F14] dark:via-[#1C1914] dark:to-[#261F12]",
+    pill: "bg-[#D97706]/10 text-[#B45309] dark:text-[#FCD34D] border-[#D97706]/20",
+    accentText: "text-[#B45309] dark:text-[#FBBF24]",
+    dot: "bg-[#D97706]",
   },
-  violet: {
-    badgeBg: "bg-violet-500/10 dark:bg-violet-500/15",
-    badgeText: "text-violet-700 dark:text-violet-300",
-    badgeBorder: "border-violet-500/25",
-    glowFrom: "from-violet-500/15",
-    glowTo: "to-fuchsia-500/10",
-    nodeBorder: "border-violet-500/30 dark:border-violet-400/30",
-    dot: "bg-violet-500",
-    statText: "text-violet-600 dark:text-violet-400",
-    activeRing: "hover:border-violet-500/45",
+  emerald: {
+    canvas: "bg-gradient-to-br from-[#ECFDF5] via-[#F6FEF9] to-[#D1FAE5]/70 dark:from-[#12221C] dark:via-[#141C19] dark:to-[#13261E]",
+    pill: "bg-[#059669]/10 text-[#047857] dark:text-[#6EE7B7] border-[#059669]/20",
+    accentText: "text-[#047857] dark:text-[#34D399]",
+    dot: "bg-[#059669]",
+  },
+  sky: {
+    canvas: "bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFF] to-[#DBEAFE]/70 dark:from-[#141D29] dark:via-[#151921] dark:to-[#141F2E]",
+    pill: "bg-[#2563EB]/10 text-[#1D4ED8] dark:text-[#93C5FD] border-[#2563EB]/20",
+    accentText: "text-[#1D4ED8] dark:text-[#60A5FA]",
+    dot: "bg-[#2563EB]",
+  },
+  indigo: {
+    canvas: "bg-gradient-to-br from-[#EEF2FF] via-[#F8F9FF] to-[#E0E7FF]/75 dark:from-[#1A1829] dark:via-[#171621] dark:to-[#1C192E]",
+    pill: "bg-[#4F46E5]/10 text-[#4338CA] dark:text-[#A5B4FC] border-[#4F46E5]/20",
+    accentText: "text-[#4338CA] dark:text-[#818CF8]",
+    dot: "bg-[#4F46E5]",
   },
   rose: {
-    badgeBg: "bg-rose-500/10 dark:bg-rose-500/15",
-    badgeText: "text-rose-700 dark:text-rose-300",
-    badgeBorder: "border-rose-500/25",
-    glowFrom: "from-rose-500/15",
-    glowTo: "to-pink-500/10",
-    nodeBorder: "border-rose-500/30 dark:border-rose-400/30",
-    dot: "bg-rose-500",
-    statText: "text-rose-600 dark:text-rose-400",
-    activeRing: "hover:border-rose-500/45",
-  },
-};
-
-export const PIPELINE_KIND_META: Record<
-  PipelineStage["kind"],
-  { label: string; pillClass: string }
-> = {
-  ingest: {
-    label: "INGEST",
-    pillClass: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25",
-  },
-  process: {
-    label: "ENGINE",
-    pillClass: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25",
-  },
-  guard: {
-    label: "GUARDRAIL",
-    pillClass: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25",
-  },
-  output: {
-    label: "OUTPUT",
-    pillClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
+    canvas: "bg-gradient-to-br from-[#FFF1F2] via-[#FFF8F9] to-[#FFE4E6]/75 dark:from-[#26161B] dark:via-[#1D1517] dark:to-[#29171D]",
+    pill: "bg-[#E11D48]/10 text-[#BE123C] dark:text-[#FDA4AF] border-[#E11D48]/20",
+    accentText: "text-[#BE123C] dark:text-[#FB7185]",
+    dot: "bg-[#E11D48]",
   },
 };
