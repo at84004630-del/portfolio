@@ -13,39 +13,43 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abhinav Tripathi | Python & Java Developer | Backend & AI Systems",
+  title: "Abhinav Tripathi | AI & Systems Software Engineer",
   description:
-    "Portfolio of Abhinav Tripathi, Python & Java Developer and MCA scholar specializing in robust backend architectures, RESTful APIs, multi-agent AI systems, and decentralized applications.",
+    "Portfolio of Abhinav Tripathi — AI & Systems Software Engineer and MCA scholar building multi-agent AI orchestrators, voice-first platforms, distributed backends, and edge intelligence in Python, TypeScript, Java, and Rust.",
   keywords: [
     "Abhinav Tripathi",
+    "AI Systems Engineer",
     "Python Developer",
-    "Java Developer",
-    "Multi-Agent AI",
-    "LangGraph",
+    "TypeScript Developer",
     "FastAPI",
-    "Backend Developer",
-    "Solana",
-    "Smart Contracts",
-    "Web3",
-    "DPDPA 2023",
-    "HIPAA Compliance",
+    "Next.js",
+    "LangGraph",
+    "Multi-Agent AI",
+    "BriefReady",
+    "Pramaan",
+    "SAATHI",
+    "Wellness",
+    "MedTrace",
+    "FrontierAtlas",
+    "MediSense Edge",
+    "Solana Anchor",
   ],
   authors: [{ name: "Abhinav Tripathi" }],
   creator: "Abhinav Tripathi",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://abhinav-tripathi.vercel.app",
-    title: "Abhinav Tripathi | Python & Java Developer | Multi-Agent AI Systems",
+    url: "https://portfolio-1tvp.vercel.app",
+    title: "Abhinav Tripathi | AI & Systems Software Engineer",
     description:
-      "Specializing in application development, robust backend architectures, and multi-agent AI systems. Shortlisted at SBI Hackathon @ GFF '26.",
+      "Multi-agent AI, voice-first platforms, distributed backends, and edge AI. Rank 78/1,400 at Catalyst AI & National Shortlist at SBI Hackathon @ GFF 2026.",
     siteName: "Abhinav Tripathi Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhinav Tripathi | Python & Java Developer",
+    title: "Abhinav Tripathi | AI & Systems Software Engineer",
     description:
-      "Python & Java Developer and MCA scholar specializing in backend architectures and multi-agent AI systems.",
+      "Engineering resilient backends, multi-agent AI pipelines, and full-stack TypeScript products.",
   },
 };
 
@@ -61,7 +65,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <head>
-        {/* Anti-FOUC Theme Initialization */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -82,7 +85,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400">
+      <body className="min-h-screen flex flex-col bg-[#f8fafc] text-[#090d16] dark:bg-[#060913] dark:text-[#eef2ff] selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-cyan-300">
         {children}
       </body>
     </html>

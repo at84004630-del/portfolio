@@ -6,7 +6,6 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { name, email, subject, message, _honey } = body;
 
-    // Honeypot check - silently drop bot submissions
     if (_honey) {
       return NextResponse.json({
         success: true,
@@ -14,7 +13,6 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Input validation
     if (!name || typeof name !== "string" || !name.trim()) {
       return NextResponse.json(
         { success: false, message: "Please provide your name." },
@@ -45,15 +43,15 @@ export async function POST(req: NextRequest) {
     }
 
     const targetEmail = PORTFOLIO_DATA.personal.email;
+    const siteOrigin = PORTFOLIO_DATA.personal.siteUrl;
 
-    // Send via FormSubmit service to target inbox
     const formSubmitResponse = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        Referer: "https://portfolio-at84004630.vercel.app",
-        Origin: "https://portfolio-at84004630.vercel.app",
+        Referer: siteOrigin,
+        Origin: siteOrigin,
       },
       body: JSON.stringify({
         name: name.trim(),
@@ -68,7 +66,6 @@ export async function POST(req: NextRequest) {
 
     const data = await formSubmitResponse.json();
 
-    // Check if form requires one-time email activation from the owner
     const isActivationNeeded =
       typeof data.message === "string" &&
       /activation|activate/i.test(data.message);
@@ -78,7 +75,7 @@ export async function POST(req: NextRequest) {
         success: true,
         needsActivation: true,
         message:
-          "FormSubmit has sent a one-time activation email to at84004630@gmail.com. Please check your inbox and click 'Activate Form' once to start receiving all messages directly!",
+          "FormSubmit sent a one-time activation email to at84004630@gmail.com. Check your inbox and click 'Activate Form' once to start receiving messages directly.",
       });
     }
 
@@ -91,7 +88,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: true,
         needsActivation: false,
-        message: "Your message has been sent successfully to Abhinav's inbox!",
+        message: "Your message has been delivered directly to Abhinav's inbox.",
       });
     }
 
