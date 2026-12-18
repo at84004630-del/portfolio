@@ -41,29 +41,65 @@ code, pre, .font-mono {
 /* Soft Lovable-inspired studio warm wash */
 .lovable-aura {
   background:
-    radial-gradient(60% 55% at 20% 10%, rgba(251, 146, 60, 0.14), transparent 70%),
-    radial-gradient(50% 50% at 80% 15%, rgba(99, 102, 241, 0.12), transparent 70%),
-    radial-gradient(45% 45% at 50% 60%, rgba(244, 114, 182, 0.08), transparent 70%);
+    radial-gradient(65% 55% at 18% 8%, rgba(251, 146, 60, 0.18), transparent 68%),
+    radial-gradient(55% 50% at 84% 12%, rgba(99, 102, 241, 0.14), transparent 68%),
+    radial-gradient(45% 45% at 52% 62%, rgba(244, 114, 182, 0.1), transparent 70%);
 }
 
 .dark .lovable-aura {
   background:
-    radial-gradient(60% 55% at 20% 10%, rgba(251, 146, 60, 0.11), transparent 70%),
-    radial-gradient(50% 50% at 80% 15%, rgba(99, 102, 241, 0.12), transparent 70%),
-    radial-gradient(45% 45% at 50% 60%, rgba(244, 114, 182, 0.07), transparent 70%);
+    radial-gradient(65% 55% at 18% 8%, rgba(251, 146, 60, 0.13), transparent 68%),
+    radial-gradient(55% 50% at 84% 12%, rgba(99, 102, 241, 0.14), transparent 68%),
+    radial-gradient(45% 45% at 52% 62%, rgba(244, 114, 182, 0.08), transparent 70%);
+}
+
+/* Subtle tactile dot grid faded radially */
+.dot-pattern-fade {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 85%);
+}
+
+.dark .dot-pattern-fade {
+  background-image: radial-gradient(rgba(245, 244, 240, 0.11) 1px, transparent 1px);
+}
+
+/* Tactile fine grain texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
 /* Subtle tactile card elevation */
 .studio-card {
   box-shadow:
     0 1px 2px rgba(24, 24, 27, 0.04),
-    0 10px 28px -12px rgba(24, 24, 27, 0.07);
+    0 12px 32px -12px rgba(24, 24, 27, 0.08);
 }
 
 .dark .studio-card {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.25),
-    0 14px 32px -12px rgba(0, 0, 0, 0.45);
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 16px 36px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Warm rainbow halo behind interactive hero showcase */
+.studio-halo {
+  background: linear-gradient(
+    120deg,
+    rgba(251, 146, 60, 0.25),
+    rgba(244, 114, 182, 0.2),
+    rgba(99, 102, 241, 0.22)
+  );
+}
+
+.dark .studio-halo {
+  background: linear-gradient(
+    120deg,
+    rgba(251, 146, 60, 0.18),
+    rgba(244, 114, 182, 0.14),
+    rgba(99, 102, 241, 0.18)
+  );
 }
 
 ::-webkit-scrollbar {

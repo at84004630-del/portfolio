@@ -75,7 +75,10 @@ export function ContactSection() {
                 Get in touch
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-stone-50">
-                Let&apos;s build something together.
+                Let&apos;s build something{" "}
+                <span className="font-serif-display italic font-normal text-[#EA580C] dark:text-[#FB923C]">
+                  together.
+                </span>
               </h2>
               <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
                 Looking for a software engineering role, internship, or want to chat about a project? Send a quick note.
@@ -159,8 +162,9 @@ export function ContactSection() {
           </div>
 
           {/* Right: Clean Minimal Message Form */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card">
+          <div className="lg:col-span-7 relative">
+            <div className="absolute -inset-2 rounded-[2rem] studio-halo blur-2xl opacity-55 pointer-events-none -z-10" />
+            <div className="p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-[#1A1918]/95 border border-stone-200/90 dark:border-stone-800/90 studio-card backdrop-blur-md">
               {errorMessage && (
                 <div className="p-4 mb-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">

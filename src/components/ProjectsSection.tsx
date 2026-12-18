@@ -37,10 +37,12 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
       ? PORTFOLIO_DATA.projects
       : PORTFOLIO_DATA.projects.filter((p) => p.category === selectedCategory);
 
+  const showSpotlight = selectedCategory === "All" && filtered.length > 0;
+
   return (
     <section
       id="work"
-      className="py-16 sm:py-24 border-t border-stone-200/80 dark:border-stone-800/80"
+      className="py-16 sm:py-24 border-t border-stone-200/80 dark:border-stone-800/80 bg-white/40 dark:bg-[#141413]/60"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Clean Editorial Heading */}
@@ -50,7 +52,10 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
               Selected Work
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-stone-50">
-              Products I&apos;ve built and shipped
+              Products I&apos;ve built and{" "}
+              <span className="font-serif-display italic font-normal text-[#EA580C] dark:text-[#FB923C]">
+                shipped
+              </span>
             </h2>
             <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300">
               Click any card to read the story behind it, or jump straight into the live app.
@@ -79,98 +84,130 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Spacious 2-Column Editorial Card Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {/* Asymmetric Bento Grid: Lead Spotlight Card + 2-Col Editorial Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
-                className="group rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card hover:border-stone-300 dark:hover:border-stone-700 transition-all duration-300 overflow-hidden flex flex-col justify-between p-3"
-              >
-                <div>
-                  {/* Mini Product Preview */}
+            {filtered.map((project, idx) => {
+              const isSpotlight = showSpotlight && idx === 0;
+              return (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25 }}
+                  className={`group rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-1 transition-all duration-300 overflow-hidden p-3 ${
+                    isSpotlight
+                      ? "md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
+                      : "flex flex-col justify-between"
+                  }`}
+                >
+                  {/* Visual Preview */}
                   <div
                     onClick={() => onOpenProject(project)}
-                    className="cursor-pointer rounded-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.01]"
+                    className={`cursor-pointer rounded-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.01] ${
+                      isSpotlight ? "lg:col-span-7" : ""
+                    }`}
                   >
                     <ProjectVisual project={project} size="card" />
                   </div>
 
-                  {/* Clean Plain-English Info */}
-                  <div className="px-3 pt-5 pb-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3
-                        onClick={() => onOpenProject(project)}
-                        className="text-xl font-bold text-zinc-900 dark:text-stone-50 group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors cursor-pointer"
-                      >
-                        {project.name}
-                      </h3>
-
-                      {project.recognition && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
-                          <Sparkles className="w-3 h-3 shrink-0" />
-                          <span>{project.recognition}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-                      {project.oneLiner}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tech.slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Simple Action Footer */}
-                <div className="px-3 pb-3 pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {project.liveDemoUrl && (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
-                      >
-                        <span>Live app</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>Code</span>
-                    </a>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenProject(project)}
-                    className="text-xs font-semibold text-[#EA580C] dark:text-[#FB923C] hover:underline underline-offset-4 cursor-pointer px-2 py-1"
+                  {/* Content + Footer */}
+                  <div
+                    className={`flex flex-col justify-between ${
+                      isSpotlight ? "lg:col-span-5 py-2 pr-2" : "flex-1"
+                    }`}
                   >
-                    Read story →
-                  </button>
-                </div>
-              </motion.article>
-            ))}
+                    <div className="px-3 pt-4 pb-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3
+                          onClick={() => onOpenProject(project)}
+                          className={`font-bold text-zinc-900 dark:text-stone-50 group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors cursor-pointer ${
+                            isSpotlight ? "text-2xl" : "text-xl"
+                          }`}
+                        >
+                          {project.name}
+                        </h3>
+
+                        {project.recognition && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
+                            <Sparkles className="w-3 h-3 shrink-0" />
+                            <span>{project.recognition}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                        {project.oneLiner}
+                      </p>
+
+                      {isSpotlight && (
+                        <div className="grid grid-cols-3 gap-2 pt-1">
+                          {project.metrics.map((m) => (
+                            <div
+                              key={m.label}
+                              className="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/70 border border-stone-200/60 dark:border-stone-800"
+                            >
+                              <div className="text-xs font-bold text-zinc-900 dark:text-white">
+                                {m.value}
+                              </div>
+                              <div className="text-[10px] text-stone-500 dark:text-stone-400">
+                                {m.label}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.tech.slice(0, 4).map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="px-3 pb-2 pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        {project.liveDemoUrl && (
+                          <a
+                            href={project.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
+                          >
+                            <span>Live app</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                          <span>Code</span>
+                        </a>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onOpenProject(project)}
+                        className="text-xs font-semibold text-[#EA580C] dark:text-[#FB923C] hover:underline underline-offset-4 cursor-pointer px-2 py-1"
+                      >
+                        Read story →
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 

@@ -24,7 +24,10 @@ export function TimelineSection() {
             Recognition &amp; Schooling
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-stone-50">
-            Awards &amp; Education
+            Awards &amp;{" "}
+            <span className="font-serif-display italic font-normal text-[#EA580C] dark:text-[#FB923C]">
+              Education
+            </span>
           </h2>
         </div>
 

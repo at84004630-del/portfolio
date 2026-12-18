@@ -2,7 +2,7 @@
 
 import React from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
-import { FileText, Download, Globe } from "lucide-react";
+import { FileText, Download, Globe, Quote } from "lucide-react";
 
 interface AboutSectionProps {
   onOpenResume: () => void;
@@ -14,16 +14,20 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
       id="about"
       className="py-16 sm:py-24 border-t border-stone-200/80 dark:border-stone-800/80"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left: Human Bio */}
+          {/* Left: Human Bio + Signature Pull Quote */}
           <div className="lg:col-span-6 space-y-5">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
                 About Me
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-stone-50">
-                Simple design, solid engineering underneath.
+                Simple design,{" "}
+                <span className="font-serif-display italic font-normal text-[#EA580C] dark:text-[#FB923C]">
+                  dependable
+                </span>{" "}
+                engineering.
               </h2>
             </div>
 
@@ -31,6 +35,14 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
               {PORTFOLIO_DATA.about.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+            </div>
+
+            {/* Warm Pull-Quote Card */}
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-[#FFF4EF] to-[#FFFDF9] dark:from-[#231915] dark:to-[#1A1918] border border-[#EA580C]/15 space-y-2">
+              <Quote className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
+              <p className="font-serif-display italic text-lg sm:text-xl text-zinc-900 dark:text-stone-100 leading-snug">
+                &ldquo;Good software respects the person using it—whether they&apos;re a client signing a brief or a clerk at a noisy material yard.&rdquo;
+              </p>
             </div>
 
             {/* Spoken Languages */}
@@ -72,7 +84,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
             {PORTFOLIO_DATA.skills.map((group) => (
               <div
                 key={group.name}
-                className="p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card space-y-3"
+                className="p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card hover:border-[#EA580C]/35 transition-all space-y-3"
               >
                 <h3 className="text-sm font-bold text-zinc-900 dark:text-stone-100">
                   {group.name}
@@ -81,7 +93,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800/90 text-stone-700 dark:text-stone-300"
+                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800/90 text-stone-700 dark:text-stone-300 hover:bg-[#EA580C]/10 hover:text-[#C2410C] dark:hover:text-[#FDBA74] transition-colors"
                     >
                       {item}
                     </span>
