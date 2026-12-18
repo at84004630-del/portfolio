@@ -7,6 +7,7 @@ import {
   Project,
   ProjectCategory,
 } from "@/data/portfolio-data";
+import { updateSpotlight } from "@/lib/ui-tokens";
 import { ProjectVisual } from "./ProjectVisual";
 import {
   ArrowUpRight,
@@ -42,7 +43,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
   return (
     <section
       id="work"
-      className="py-16 sm:py-24 border-t border-stone-200/80 dark:border-stone-800/80 bg-white/40 dark:bg-[#141413]/60"
+      className="py-16 sm:py-24 border-t border-stone-200/80 dark:border-stone-800/80 bg-white/45 dark:bg-[#141413]/70"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Clean Editorial Heading */}
@@ -62,7 +63,6 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
             </p>
           </div>
 
-          {/* Simple Category Filter Pills */}
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat;
@@ -74,7 +74,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
                       ? "bg-zinc-900 text-white dark:bg-stone-100 dark:text-zinc-900 shadow-xs"
-                      : "bg-white dark:bg-[#1A1918] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800 hover:border-stone-300"
+                      : "bg-white dark:bg-[#181716] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800 hover:border-stone-300"
                   }`}
                 >
                   {cat}
@@ -84,11 +84,125 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Asymmetric Bento Grid: Lead Spotlight Card + 2-Col Editorial Grid */}
+        {/* Asymmetric Bento Grid: High-Contrast Dark Obsidian Lead Card + 2-Col Editorial Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, idx) => {
               const isSpotlight = showSpotlight && idx === 0;
+
+              if (isSpotlight) {
+                return (
+                  <motion.div
+                    key={project.id}
+                    layout
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.25 }}
+                    className="md:col-span-2 p-[1.5px] rounded-[28px] gradient-bezel shadow-2xl shadow-zinc-900/15"
+                  >
+                    <article
+                      onPointerMove={updateSpotlight}
+                      className="spotlight-surface group rounded-[26.5px] bg-[#151413] text-stone-100 overflow-hidden p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+                    >
+                      <div
+                        onClick={() => onOpenProject(project)}
+                        className="relative z-10 lg:col-span-7 cursor-pointer rounded-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.01]"
+                      >
+                        <ProjectVisual project={project} size="card" />
+                      </div>
+
+                      <div className="relative z-10 lg:col-span-5 flex flex-col justify-between py-2 pr-1">
+                        <div className="space-y-3.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FB923C]">
+                              Featured Build
+                            </span>
+                            {project.recognition && (
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/25">
+                                <Sparkles className="w-3 h-3 shrink-0" />
+                                <span>{project.recognition}</span>
+                              </span>
+                            )}
+                          </div>
+
+                          <h3
+                            onClick={() => onOpenProject(project)}
+                            className="text-2xl sm:text-3xl font-bold text-white group-hover:text-[#FB923C] transition-colors cursor-pointer"
+                          >
+                            {project.name}
+                          </h3>
+
+                          <p className="text-sm text-stone-300 leading-relaxed">
+                            {project.oneLiner}
+                          </p>
+
+                          <div className="grid grid-cols-3 gap-2 pt-1">
+                            {project.metrics.map((m) => (
+                              <div
+                                key={m.label}
+                                className="p-2.5 rounded-xl bg-white/[0.05] border border-white/10"
+                              >
+                                <div className="text-xs font-bold text-white">
+                                  {m.value}
+                                </div>
+                                <div className="text-[10px] text-stone-400">
+                                  {m.label}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {project.tech.slice(0, 4).map((t) => (
+                              <span
+                                key={t}
+                                className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.08] text-stone-200 border border-white/10"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            {project.liveDemoUrl && (
+                              <a
+                                href={project.liveDemoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-900 hover:bg-stone-100 transition-colors"
+                              >
+                                <span>Live app</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-stone-300 hover:bg-white/10 transition-colors"
+                            >
+                              <GithubIcon className="w-3.5 h-3.5" />
+                              <span>Code</span>
+                            </a>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onOpenProject(project)}
+                            className="text-xs font-semibold text-[#FB923C] hover:underline underline-offset-4 cursor-pointer px-2 py-1"
+                          >
+                            Read story →
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </motion.div>
+                );
+              }
+
               return (
                 <motion.article
                   key={project.id}
@@ -97,35 +211,22 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25 }}
-                  className={`group rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800/90 studio-card hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-1 transition-all duration-300 overflow-hidden p-3 ${
-                    isSpotlight
-                      ? "md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
-                      : "flex flex-col justify-between"
-                  }`}
+                  onPointerMove={updateSpotlight}
+                  className="spotlight-surface group rounded-3xl bg-white dark:bg-[#181716] border border-stone-200/90 dark:border-stone-800/90 studio-card hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between p-3"
                 >
-                  {/* Visual Preview */}
-                  <div
-                    onClick={() => onOpenProject(project)}
-                    className={`cursor-pointer rounded-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.01] ${
-                      isSpotlight ? "lg:col-span-7" : ""
-                    }`}
-                  >
-                    <ProjectVisual project={project} size="card" />
-                  </div>
+                  <div className="relative z-10">
+                    <div
+                      onClick={() => onOpenProject(project)}
+                      className="cursor-pointer rounded-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.01]"
+                    >
+                      <ProjectVisual project={project} size="card" />
+                    </div>
 
-                  {/* Content + Footer */}
-                  <div
-                    className={`flex flex-col justify-between ${
-                      isSpotlight ? "lg:col-span-5 py-2 pr-2" : "flex-1"
-                    }`}
-                  >
-                    <div className="px-3 pt-4 pb-4 space-y-3">
+                    <div className="px-3 pt-5 pb-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3
                           onClick={() => onOpenProject(project)}
-                          className={`font-bold text-zinc-900 dark:text-stone-50 group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors cursor-pointer ${
-                            isSpotlight ? "text-2xl" : "text-xl"
-                          }`}
+                          className="text-xl font-bold text-zinc-900 dark:text-stone-50 group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors cursor-pointer"
                         >
                           {project.name}
                         </h3>
@@ -142,24 +243,6 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                         {project.oneLiner}
                       </p>
 
-                      {isSpotlight && (
-                        <div className="grid grid-cols-3 gap-2 pt-1">
-                          {project.metrics.map((m) => (
-                            <div
-                              key={m.label}
-                              className="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/70 border border-stone-200/60 dark:border-stone-800"
-                            >
-                              <div className="text-xs font-bold text-zinc-900 dark:text-white">
-                                {m.value}
-                              </div>
-                              <div className="text-[10px] text-stone-500 dark:text-stone-400">
-                                {m.label}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {project.tech.slice(0, 4).map((t) => (
                           <span
@@ -171,39 +254,39 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                         ))}
                       </div>
                     </div>
+                  </div>
 
-                    <div className="px-3 pb-2 pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        {project.liveDemoUrl && (
-                          <a
-                            href={project.liveDemoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
-                          >
-                            <span>Live app</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                  <div className="relative z-10 px-3 pb-2 pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      {project.liveDemoUrl && (
                         <a
-                          href={project.githubUrl}
+                          href={project.liveDemoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
                         >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>Code</span>
+                          <span>Live app</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onOpenProject(project)}
-                        className="text-xs font-semibold text-[#EA580C] dark:text-[#FB923C] hover:underline underline-offset-4 cursor-pointer px-2 py-1"
+                      )}
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
                       >
-                        Read story →
-                      </button>
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>Code</span>
+                      </a>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenProject(project)}
+                      className="text-xs font-semibold text-[#EA580C] dark:text-[#FB923C] hover:underline underline-offset-4 cursor-pointer px-2 py-1"
+                    >
+                      Read story →
+                    </button>
                   </div>
                 </motion.article>
               );
@@ -211,7 +294,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           </AnimatePresence>
         </motion.div>
 
-        {/* Quiet Collapsible Index for Additional Projects & Analytics */}
+        {/* Quiet Collapsible Index */}
         <div className="mt-12 pt-8 border-t border-stone-200/80 dark:border-stone-800/80">
           <button
             type="button"
@@ -232,7 +315,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           </button>
 
           {showMore && (
-            <div className="mt-4 divide-y divide-stone-200/80 dark:divide-stone-800/80 rounded-2xl bg-white dark:bg-[#1A1918] border border-stone-200/90 dark:border-stone-800 overflow-hidden">
+            <div className="mt-4 divide-y divide-stone-200/80 dark:divide-stone-800/80 rounded-2xl bg-white dark:bg-[#181716] border border-stone-200/90 dark:border-stone-800 overflow-hidden">
               {PORTFOLIO_DATA.moreProjects.map((item) => (
                 <div
                   key={item.id}

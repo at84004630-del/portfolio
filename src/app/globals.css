@@ -11,9 +11,9 @@
   }
 
   .dark {
-    --background: #111110;
+    --background: #0F0F0E;
     --foreground: #F5F4F0;
-    --surface: #1A1918;
+    --surface: #181716;
     --border: #2A2926;
   }
 }
@@ -38,68 +38,137 @@ code, pre, .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Soft Lovable-inspired studio warm wash */
+/* Rich Lovable-inspired ambient gradient wash */
 .lovable-aura {
   background:
-    radial-gradient(65% 55% at 18% 8%, rgba(251, 146, 60, 0.18), transparent 68%),
-    radial-gradient(55% 50% at 84% 12%, rgba(99, 102, 241, 0.14), transparent 68%),
-    radial-gradient(45% 45% at 52% 62%, rgba(244, 114, 182, 0.1), transparent 70%);
+    radial-gradient(60% 52% at 15% 8%, rgba(251, 146, 60, 0.24), transparent 65%),
+    radial-gradient(52% 48% at 85% 10%, rgba(99, 102, 241, 0.19), transparent 65%),
+    radial-gradient(48% 45% at 50% 58%, rgba(244, 114, 182, 0.13), transparent 70%);
 }
 
 .dark .lovable-aura {
   background:
-    radial-gradient(65% 55% at 18% 8%, rgba(251, 146, 60, 0.13), transparent 68%),
-    radial-gradient(55% 50% at 84% 12%, rgba(99, 102, 241, 0.14), transparent 68%),
-    radial-gradient(45% 45% at 52% 62%, rgba(244, 114, 182, 0.08), transparent 70%);
+    radial-gradient(60% 52% at 15% 8%, rgba(251, 146, 60, 0.16), transparent 65%),
+    radial-gradient(52% 48% at 85% 10%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(48% 45% at 50% 58%, rgba(244, 114, 182, 0.1), transparent 70%);
 }
 
 /* Subtle tactile dot grid faded radially */
 .dot-pattern-fade {
-  background-image: radial-gradient(rgba(24, 24, 27, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.13) 1px, transparent 1px);
   background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 85%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 35%, black 25%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 35%, black 25%, transparent 88%);
 }
 
 .dark .dot-pattern-fade {
-  background-image: radial-gradient(rgba(245, 244, 240, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(245, 244, 240, 0.12) 1px, transparent 1px);
 }
 
 /* Tactile fine grain texture */
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
 }
 
-/* Subtle tactile card elevation */
+/* Tactile card shadows */
 .studio-card {
   box-shadow:
-    0 1px 2px rgba(24, 24, 27, 0.04),
-    0 12px 32px -12px rgba(24, 24, 27, 0.08);
+    0 1px 2px rgba(24, 24, 27, 0.05),
+    0 14px 36px -14px rgba(24, 24, 27, 0.1);
 }
 
 .dark .studio-card {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 16px 36px -12px rgba(0, 0, 0, 0.5);
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 18px 42px -14px rgba(0, 0, 0, 0.6);
 }
 
-/* Warm rainbow halo behind interactive hero showcase */
+/* Signature multi-stop warm halo */
 .studio-halo {
   background: linear-gradient(
     120deg,
-    rgba(251, 146, 60, 0.25),
-    rgba(244, 114, 182, 0.2),
-    rgba(99, 102, 241, 0.22)
+    rgba(251, 146, 60, 0.36),
+    rgba(244, 114, 182, 0.28),
+    rgba(99, 102, 241, 0.32)
   );
 }
 
 .dark .studio-halo {
   background: linear-gradient(
     120deg,
-    rgba(251, 146, 60, 0.18),
-    rgba(244, 114, 182, 0.14),
-    rgba(99, 102, 241, 0.18)
+    rgba(251, 146, 60, 0.22),
+    rgba(244, 114, 182, 0.18),
+    rgba(99, 102, 241, 0.22)
   );
+}
+
+/* Gradient border frame wrapper */
+.gradient-bezel {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.55),
+    rgba(244, 114, 182, 0.45),
+    rgba(99, 102, 241, 0.55)
+  );
+}
+
+/* Interactive cursor spotlight */
+.spotlight-surface {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(251, 146, 60, 0.1),
+    rgba(99, 102, 241, 0.05) 45%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Smooth horizontal recognition marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {

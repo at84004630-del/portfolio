@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PORTFOLIO_DATA, Project } from "@/data/portfolio-data";
+import { updateSpotlight } from "@/lib/ui-tokens";
 import { ProjectVisual } from "./ProjectVisual";
 import {
   ArrowDown,
@@ -12,8 +13,6 @@ import {
   FileText,
   Sparkles,
   Trophy,
-  Award,
-  Globe,
 } from "lucide-react";
 
 interface HeroSectionProps {
@@ -29,6 +28,17 @@ const SHOWCASE_PROMPTS: Record<string, string> = {
 };
 
 const SHOWCASE_IDS = ["briefready", "pramaan", "wellness", "saathi"];
+
+const MARQUEE_ITEMS = [
+  "Rank 78 / 1,400 · Catalyst AI",
+  "National Shortlist · SBI Hackathon @ GFF '26",
+  "Certificate of Excellence · IBM Bob 2.0",
+  "Runner Up · Amiphoria 2026",
+  "Qualcomm Snapdragon AI Lab",
+  "Scaler × Wispr Flow Hackathon",
+  "Solana Colosseum Hackathon",
+  "CodeAstra India 2026",
+];
 
 export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
   const [selectedId, setSelectedId] = useState(SHOWCASE_IDS[0]);
@@ -48,21 +58,20 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden lovable-aura">
-      {/* Subtle tactile dot grid + paper grain */}
+    <section className="relative pt-28 pb-14 sm:pt-36 sm:pb-20 overflow-hidden lovable-aura">
       <div className="absolute inset-0 dot-pattern-fade pointer-events-none -z-10" />
       <div className="absolute inset-0 paper-grain pointer-events-none -z-10" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Clean Editorial Intro */}
+        {/* Bold Editorial Intro */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="text-center max-w-3xl mx-auto space-y-6"
+          className="text-center max-w-4xl mx-auto space-y-6"
         >
           {/* Availability Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-[#1A1918]/85 border border-stone-200/90 dark:border-stone-800 text-xs font-medium text-stone-700 dark:text-stone-300 shadow-xs backdrop-blur-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 dark:bg-[#181716]/90 border border-stone-200/90 dark:border-stone-800 text-xs font-medium text-stone-700 dark:text-stone-300 shadow-xs backdrop-blur-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -70,42 +79,42 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
             <span>{PORTFOLIO_DATA.personal.availability} · Lucknow, India</span>
           </div>
 
-          {/* Expressive Serif + Sans Headline with Animated Drawn Underline */}
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-stone-50 leading-[1.08]">
+          {/* Oversized Typographic Contrast Headline */}
+          <h1 className="text-4xl sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-[-0.03em] text-zinc-900 dark:text-stone-50 leading-[1.06]">
             I build software that makes complex work feel{" "}
             <span className="relative inline-block">
-              <span className="font-serif-display italic font-normal text-[#EA580C] dark:text-[#FB923C] tracking-normal">
+              <span className="font-serif-display italic font-normal bg-gradient-to-r from-[#EA580C] via-[#E11D48] to-[#6366F1] bg-clip-text text-transparent tracking-normal pr-1">
                 effortless.
               </span>
               <svg
                 viewBox="0 0 210 14"
                 fill="none"
                 aria-hidden="true"
-                className="absolute -bottom-1.5 left-0 w-full h-3 text-[#EA580C]/75 dark:text-[#FB923C]/75"
+                className="absolute -bottom-1.5 left-0 w-full h-3 text-[#EA580C]/80 dark:text-[#FB923C]/80"
               >
                 <motion.path
                   d="M3 10.5C58 3.5 142 2.5 207 8.5"
                   stroke="currentColor"
-                  strokeWidth="3"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.9, delay: 0.25, ease: "easeOut" }}
+                  transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
                 />
               </svg>
             </span>
           </h1>
 
-          {/* Plain-English Subtitle */}
+          {/* Simple Human Intro */}
           <p className="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto leading-relaxed pt-1">
             Hi, I&apos;m Abhinav — a computer science grad student turning messy real-world workflows into fast, reliable web &amp; AI apps.
           </p>
 
-          {/* Clean Primary Actions */}
+          {/* Primary Actions */}
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white shadow-md shadow-zinc-900/10 transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white shadow-lg shadow-zinc-900/15 transition-all hover:-translate-y-0.5"
             >
               <span>See my work</span>
               <ArrowDown className="w-4 h-4" />
@@ -114,7 +123,7 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-white/95 dark:bg-[#1A1918] text-zinc-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-xs transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-white/95 dark:bg-[#181716] text-zinc-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-xs transition-all hover:-translate-y-0.5 cursor-pointer"
             >
               <FileText className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C]" />
               <span>View resume</span>
@@ -140,19 +149,19 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* Lovable-Style Interactive Showcase Dock with Soft Warm Halo */}
+        {/* Signature Gradient-Bezel Studio Showcase */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.14 }}
           className="mt-12 sm:mt-14 relative"
         >
-          {/* Halo ambient glow behind the studio frame */}
-          <div className="absolute -inset-3 rounded-[2rem] studio-halo blur-2xl opacity-75 pointer-events-none -z-10" />
+          {/* Ambient Multi-Color Studio Glow */}
+          <div className="absolute -inset-4 rounded-[2.2rem] studio-halo blur-2xl opacity-80 pointer-events-none -z-10" />
 
-          {/* App Switcher Pills + Sparkle Prompt */}
-          <div className="flex flex-col items-center gap-3 mb-4">
-            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/85 dark:bg-[#1A1918]/85 border border-stone-200/90 dark:border-stone-800 backdrop-blur-md shadow-xs">
+          {/* Switcher + Idea Prompt Bar */}
+          <div className="flex flex-col items-center gap-3 mb-5">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/90 dark:bg-[#181716]/90 border border-stone-200/90 dark:border-stone-800 backdrop-blur-md shadow-sm">
               {showcaseProjects.map((proj) => {
                 const isSelected = proj.id === activeProject.id;
                 return (
@@ -186,7 +195,6 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
               })}
             </div>
 
-            {/* Lovable-inspired Idea/Prompt Bar */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
@@ -194,7 +202,7 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18 }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/75 dark:bg-[#1A1918]/75 border border-stone-200/80 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-300 max-w-full sm:max-w-xl text-left sm:text-center"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/85 dark:bg-[#181716]/85 border border-stone-200/80 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-300 max-w-full sm:max-w-xl text-left sm:text-center shadow-xs"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#EA580C] dark:text-[#FB923C] shrink-0" />
                 <span className="min-w-0 whitespace-normal leading-snug">
@@ -204,154 +212,117 @@ export function HeroSection({ onOpenResume, onOpenProject }: HeroSectionProps) {
             </AnimatePresence>
           </div>
 
-          {/* Interactive Studio Window */}
-          <div className="rounded-3xl bg-white/95 dark:bg-[#1A1918]/95 border border-stone-200/90 dark:border-stone-800 studio-card overflow-hidden backdrop-blur-md">
-            {/* Browser-like Window Chrome */}
-            <div className="flex items-center justify-between px-5 py-3 border-b border-stone-100 dark:border-stone-800/80 bg-stone-50/75 dark:bg-[#161514]">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/80" />
+          {/* 1.5px Gradient Bezel Framing the Interactive Showcase */}
+          <div className="p-[1.5px] rounded-[26px] gradient-bezel shadow-2xl shadow-zinc-900/10 dark:shadow-black/50">
+            <div
+              onPointerMove={updateSpotlight}
+              className="spotlight-surface rounded-[24.5px] bg-white dark:bg-[#161514] overflow-hidden"
+            >
+              {/* Window Top Chrome */}
+              <div className="relative z-10 flex items-center justify-between px-5 py-3 border-b border-stone-100 dark:border-stone-800/80 bg-stone-50/80 dark:bg-[#131211]">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]/85" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]/85" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/85" />
+                  </div>
+                  <span className="ml-2 text-xs font-medium text-stone-500 dark:text-stone-400">
+                    {activeProject.name} — {activeProject.shortTag}
+                  </span>
                 </div>
-                <span className="ml-2 text-xs font-medium text-stone-500 dark:text-stone-400">
-                  {activeProject.name} — {activeProject.shortTag}
-                </span>
+
+                {activeProject.recognition && (
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
+                    <Sparkles className="w-3 h-3" />
+                    <span>{activeProject.recognition}</span>
+                  </span>
+                )}
               </div>
 
-              {activeProject.recognition && (
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
-                  <Sparkles className="w-3 h-3" />
-                  <span>{activeProject.recognition}</span>
-                </span>
-              )}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center"
+                >
+                  <div className="lg:col-span-7 p-4 sm:p-6">
+                    <ProjectVisual project={activeProject} size="hero" />
+                  </div>
+
+                  <div className="lg:col-span-5 p-6 sm:p-8 lg:pl-2 space-y-5">
+                    <div className="space-y-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+                        {activeProject.category}
+                      </span>
+                      <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                        {activeProject.name}
+                      </h2>
+                      <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
+                        {activeProject.oneLiner}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      {activeProject.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200/70 dark:border-stone-800"
+                        >
+                          <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white leading-tight">
+                            {m.value}
+                          </div>
+                          <div className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight mt-0.5">
+                            {m.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      {activeProject.liveDemoUrl && (
+                        <a
+                          href={activeProject.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
+                        >
+                          <span>Open live app</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onOpenProject(activeProject)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-zinc-900 dark:text-stone-100 transition-colors cursor-pointer"
+                      >
+                        <span>How it works</span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="grid grid-cols-1 lg:grid-cols-12 items-center"
-              >
-                {/* Left Mini UI Preview */}
-                <div className="lg:col-span-7 p-4 sm:p-6">
-                  <ProjectVisual project={activeProject} size="hero" />
-                </div>
-
-                {/* Right Plain-English Summary */}
-                <div className="lg:col-span-5 p-6 sm:p-8 lg:pl-2 space-y-5">
-                  <div className="space-y-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
-                      {activeProject.category}
-                    </span>
-                    <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
-                      {activeProject.name}
-                    </h2>
-                    <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
-                      {activeProject.oneLiner}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 pt-1">
-                    {activeProject.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200/70 dark:border-stone-800"
-                      >
-                        <div className="text-sm font-bold text-zinc-900 dark:text-white truncate">
-                          {m.value}
-                        </div>
-                        <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    {activeProject.liveDemoUrl && (
-                      <a
-                        href={activeProject.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
-                      >
-                        <span>Open live app</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => onOpenProject(activeProject)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-zinc-900 dark:text-stone-100 transition-colors cursor-pointer"
-                    >
-                      <span>How it works</span>
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
           </div>
         </motion.div>
 
-        {/* Clean Highlight Milestones Ribbon */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.22 }}
-          className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3"
-        >
-          {[
-            {
-              icon: Trophy,
-              value: "Top 5.5%",
-              label: "Rank 78 / 1,400 · Catalyst AI",
-              color: "text-[#EA580C] dark:text-[#FB923C]",
-            },
-            {
-              icon: Award,
-              value: "GFF '26",
-              label: "SBI GFF National Shortlist",
-              color: "text-blue-600 dark:text-blue-400",
-            },
-            {
-              icon: Sparkles,
-              value: "IBM Bob 2.0",
-              label: "Certificate of Excellence",
-              color: "text-indigo-600 dark:text-indigo-400",
-            },
-            {
-              icon: Globe,
-              value: "7 Live Apps",
-              label: "Vercel & Firebase Live",
-              color: "text-emerald-600 dark:text-emerald-400",
-            },
-          ].map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={stat.label}
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/80 dark:bg-[#1A1918]/80 border border-stone-200/80 dark:border-stone-800/80 backdrop-blur-xs"
+        {/* Smooth Recognition Marquee Strip */}
+        <div className="mt-10 marquee-wrapper marquee-mask overflow-hidden py-2">
+          <div className="animate-marquee flex items-center gap-3">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-[#181716]/85 border border-stone-200/80 dark:border-stone-800/90 text-xs font-medium text-stone-700 dark:text-stone-300 whitespace-nowrap shadow-2xs"
               >
-                <div className={`p-2 rounded-xl bg-stone-100 dark:bg-stone-900 ${stat.color} shrink-0`}>
-                  <Icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-bold text-zinc-900 dark:text-white leading-tight">
-                    {stat.value}
-                  </div>
-                  <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
-                    {stat.label}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
+                <Trophy className="w-3.5 h-3.5 text-[#EA580C] dark:text-[#FB923C] shrink-0" />
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
